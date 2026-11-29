@@ -185,7 +185,13 @@ svg .you-lbl { font: 600 12px var(--font-body); fill: var(--accent); paint-order
 .linkbtn:hover { color: var(--accent); }
 
 /* Index */
-.gaz { margin-top: 32px; }
+.gaz { margin-top: 24px; }
+.gaz > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+.gaz > summary::-webkit-details-marker { display: none; }
+.gaz > summary::after { content: "+"; font-family: var(--font-mono); }
+.gaz[open] > summary::after { content: "\2212"; }
+.gaz > summary:hover { color: var(--ink); border-color: var(--ink); }
+.gaz[open] > summary { margin-bottom: 16px; }
 .gaz-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
 .gaz-col h4 { margin: 0 0 2px; font-family: var(--font-body); font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
 .gaz ul { list-style: none; margin: 0; padding: 0; }
@@ -325,9 +331,10 @@ footer.colophon p + p { margin-top: 10px; }
         </div>
         <article class="note" id="note" aria-live="polite"></article>
       </div>
-      <div class="gaz">
+      <details class="gaz">
+        <summary>Browse every entry</summary>
         <div class="gaz-cols" id="gaz"></div>
-      </div>
+      </details>
     </div>
   </section>
 
