@@ -349,7 +349,7 @@ footer.colophon p + p { margin-top: 10px; }
     <div class="wrap">
       <div class="head">
         <h2 id="quiz-h">Where would you go?</h2>
-        <p>Seventeen statements. Every book, movie, person and company on the map was scored on the same sixteen statements you answer here.</p>
+        <p>Twelve statements, six about people and six about AI. Every book, movie, person and company on the map was scored on the same twelve statements you answer here.</p>
       </div>
       <div class="quiz" id="quizBox">
         <div id="qPane">
@@ -578,24 +578,33 @@ footer.colophon p + p { margin-top: 10px; }
     {"id": "nvidia", "n": "NVIDIA", "short": "NVIDIA", "g": "company", "x": 226, "y": 85, "meta": "Chipmaker \u00b7 GPUs behind most AI training", "why": "NVIDIA calls AI the most important technology of our time and sells the hardware and open tools to build it everywhere. It treats harm and misuse as engineering problems to solve with guardrails.", "q": {"text": "AI, the most important technology of our time, is turbocharging innovation across every facet of society.", "by": "NVIDIA blog, \"How Nations Are Deploying AI for Strategic Priorities,\" July 2026", "url": "https://blogs.nvidia.com/blog/what-is-sovereign-ai/"}}
   ];
 
+  /* Instrument v2: 12 statements, 6 per axis, 3 of each 6 reverse-keyed (s: -1), alternating H and A.
+     What is validated and what is adapted:
+     - A axis: wording taken from the 20-item General Attitudes towards AI Scale (Schepman & Rodway 2020;
+       "Artificial Intelligence" shortened to "AI"). sub "pos" items come from its positive subscale, "neg" from
+       its negative subscale. GAAIS treats these as two correlated factors, not one bipolar scale; the site nets
+       them into one outlook score (a simplification) and reports both halves separately in the result. Whether
+       each item is among those kept in the Short GAAIS-10 was not verified, and 3 items per subscale is not a
+       validated administration of either form.
+     - H axis: "can be trusted" and "looking out for themselves" recast the standard survey questions on
+       generalized trust and helpfulness (GSS/World Values Survey style) from forced choice into agree/disagree;
+       "take advantage" follows Rosenberg's Faith in People item; the lie, help and concern statements are
+       modelled on the trustworthiness and altruism subscales of Wrightsman's Philosophies of Human Nature
+       (1964), whose full item text is not freely available. None of this is a validated scale as combined here. */
+  var INSTRUMENT_VERSION = 2;
   var QUESTIONS = [
-    { t: "If you lost your wallet in a big city, you'd probably get it back.", axis: "H", s: 1 },
-    { t: "AI will help cure at least one major disease in my lifetime.", axis: "A", s: 1 },
-    { t: "Most people would cheat on their taxes if they knew they'd never be caught.", axis: "H", s: -1 },
-    { t: "Once AI is smarter than us, we won't be able to switch it off.", axis: "A", s: -1 },
-    { t: "In an emergency, strangers usually step in to help.", axis: "H", s: 1 },
-    { t: "Chatbots are making people better at their jobs.", axis: "A", s: 1 },
-    { t: "Give people power over others and most of them will abuse it.", axis: "H", s: -1 },
-    { t: "AI companies will cut corners on safety to beat each other.", axis: "A", s: -1 },
-    { t: "Left to themselves, most people would rather cooperate than exploit each other.", axis: "H", s: 1 },
-    { t: "Fifty years from now, everyday life will be better because of AI.", axis: "A", s: 1 },
-    { t: "Behind most acts of kindness there is a selfish motive.", axis: "H", s: -1 },
-    { t: "AI will leave most ordinary people poorer and less needed.", axis: "A", s: -1 },
-    { t: "People who have done terrible things can usually change.", axis: "H", s: 1 },
-    { t: "I would trust an AI doctor over a human one if its track record were better.", axis: "A", s: 1 },
-    { t: "When times get hard, people turn on whoever is different.", axis: "H", s: -1 },
-    { t: "A superintelligent AI would come to see humans as an obstacle.", axis: "A", s: -1 },
-    { t: "An AI ends up with the values of the people who build it.", axis: "T", s: 0 }
+    { t: "Most people can be trusted.", axis: "H", s: 1, src: "Generalized trust question, agree/disagree form" },
+    { t: "Much of society will benefit from a future full of AI.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" },
+    { t: "Most people would tell a lie if they could gain by it.", axis: "H", s: -1, src: "Modelled on Wrightsman PHN, trustworthiness" },
+    { t: "AI might take control of people.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "Most people will go out of their way to help someone who is in trouble.", axis: "H", s: 1, src: "Modelled on Wrightsman PHN, altruism" },
+    { t: "I think AI is dangerous.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "Most of the time, people are just looking out for themselves.", axis: "H", s: -1, src: "Survey helpfulness question, agree/disagree form" },
+    { t: "AI can have positive impacts on people's wellbeing.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" },
+    { t: "The typical person is sincerely concerned about the problems of others.", axis: "H", s: 1, src: "Modelled on Wrightsman PHN, altruism" },
+    { t: "People like me will suffer if AI is used more and more.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "If you don't watch yourself, people will take advantage of you.", axis: "H", s: -1, src: "Rosenberg Faith in People" },
+    { t: "AI systems can help people feel happier.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" }
   ];
   var OPTIONS = [
     { label: "Strongly agree", v: 2 },
@@ -604,7 +613,22 @@ footer.colophon p + p { margin-top: 10px; }
     { label: "Disagree", v: -1 },
     { label: "Strongly disagree", v: -2 }
   ];
-  var GAIN = 1.3;
+  /* Scoring. Answers run +2 (strongly agree) to -2 (strongly disagree). An axis score is
+       sum(s * answer) / (2 * items answered on that axis) * GAIN,
+     the mean keyed answer rescaled to [-1, 1]. GAIN is 1, so the score cannot leave [-1, 1] and no clamp
+     is hiding anything (the v1 instrument stretched by 1.3 and clamped). The two AI halves (sub pos/neg)
+     are also averaged separately for the result text.
+     MARGIN, the "near the middle" band, is an estimate, not a measured figure. Assumptions: mean
+     inter-item correlation r = .30 on the H axis (Wrightsman subscale reliabilities are modest) and about
+     .28 on the A axis (r = .38 within each GAAIS subscale, implied by their reported alphas of about .88
+     with 12 items and .83 with 8; roughly .21 across subscales). Spearman-Brown for 6 items:
+     alpha = 6r / (1 + 5r) = 1.8 / 2.5 = .72 (H), about .70 (A). With item SD about 1 on the -2..2 scale,
+     the SD of a 6-item mean is sqrt(r + (1 - r) / 6) = .65, i.e. .32 on the [-1, 1] axis, so the standard
+     error of measurement is .32 * sqrt(1 - .72) = .17. MARGIN = .20 is about 1.2 SEM: a score right at
+     the edge still has roughly a 1-in-8 chance of belonging on the other side, and a score inside the
+     band cannot be placed on either side. Eight items per axis would only cut the SEM to about .15. */
+  var GAIN = 1;
+  var MARGIN = 0.2;
 
   /* ---------- Geometry and scoring ---------- */
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -615,16 +639,19 @@ footer.colophon p + p { margin-top: 10px; }
   function itemCoords(it) { var c = HA(it); return coords(c.H, c.A); }
 
   function score(answers) {
-    var sum = { H: 0, A: 0 }, n = { H: 0, A: 0 };
+    var sum = { H: 0, A: 0, pos: 0, neg: 0 }, n = { H: 0, A: 0, pos: 0, neg: 0 };
     for (var i = 0; i < QUESTIONS.length; i++) {
       var q = QUESTIONS[i];
-      if (q.axis === "T" || answers[i] === undefined) continue;
+      if (answers[i] === undefined) continue;
       sum[q.axis] += q.s * answers[i];
       n[q.axis] += 2;
+      if (q.sub) { sum[q.sub] += answers[i]; n[q.sub] += 2; }
     }
     var H = n.H ? clamp((sum.H / n.H) * GAIN, -1, 1) : 0;
     var A = n.A ? clamp((sum.A / n.A) * GAIN, -1, 1) : 0;
-    return { H: H, A: A, x: (H + 1) / 2, y: (A + 1) / 2 };
+    /* pos and neg are plain agreement (unkeyed) with each GAAIS half, in [-1, 1]. */
+    return { H: H, A: A, x: (H + 1) / 2, y: (A + 1) / 2,
+      pos: n.pos ? sum.pos / n.pos : 0, neg: n.neg ? sum.neg / n.neg : 0 };
   }
   function nearest(res, k) {
     return ITEMS.map(function (it) {
@@ -633,7 +660,7 @@ footer.colophon p + p { margin-top: 10px; }
     }).sort(function (a, b) { return a.d - b.d; }).slice(0, k);
   }
   function quadOf(c) {
-    if (Math.abs(c.H) < 0.2 && Math.abs(c.A) < 0.2) return "mid";
+    if (Math.abs(c.H) < MARGIN && Math.abs(c.A) < MARGIN) return "mid";
     if (c.H >= 0 && c.A >= 0) return "ne";
     if (c.H < 0 && c.A >= 0) return "nw";
     if (c.H < 0 && c.A < 0) return "sw";
@@ -646,10 +673,25 @@ footer.colophon p + p { margin-top: 10px; }
     sw: "You're skeptical of people, and worried about AI.",
     se: "You think people are mostly decent, and you're still worried about AI."
   };
+  /* The visitor's own result: an axis inside MARGIN is reported as undecided rather than forced to a side. */
+  function resultText(res) {
+    var hIn = Math.abs(res.H) < MARGIN, aIn = Math.abs(res.A) < MARGIN;
+    if (hIn && aIn) return QUAD_TEXT.mid;
+    if (hIn) return "You're near the middle on human nature, and " + (res.A > 0 ? "you expect AI to go well." : "you're worried about AI.");
+    if (aIn) return (res.H > 0 ? "You think people are mostly decent" : "You're skeptical of people") + ", and you're near the middle on AI.";
+    return QUAD_TEXT[quadOf(res)];
+  }
 
-  /* How each entry would answer the 16 scored statements, judged from the evidence on its card.
-     Letters: S strongly agree, a agree, n not sure, d disagree, D strongly disagree. First 8 = human nature, last 8 = AI. */
-  var ANSWERS = { "frankenstein": "nadannnS nanadnna", "dune": "DSdSdada nnDadaDn", "lastquestion": "nnnnSnan ananSdSD", "exmachina": "DSdSDSdS nanSDnDS", "2001": "nanSdnna nSnnnnDa", "terminator": "nanSdnaa nSnSDaDS", "matrix": "nnaaadan nSnnDSDS", "starwars": "nnaaanSn nnannnan", "walle": "nnaaanSn ndnnSnan", "interstellar": "adSaanan nDananSD", "thiel": "nanadana anananan", "karp": "danSDada adSnanad", "musk": "nanannna aSaaanaa", "amodei": "nnaaanan SaaaSaan", "altman": "adanadan SdSnSdad", "zuckerberg": "nnnnnnnn adanSdad", "google": "nnaaanan Snananan", "meta": "nanannnn anananad", "hinton": "nanannnn SSaSdaaa", "bengio": "nanSnnnn aSnSnana", "yudkowsky": "nnnannnn dSdSDndS", "russell": "nnnnannn aSaannna", "hawking": "nnnaaann Sannnana", "hassabis": "nnnadnnn SnaaSnan", "lecun": "aDadSdad SDSdSDaD", "li": "nnananan Sdananad", "suleyman": "nanannnn Saaaanan", "gates": "nnananan SnanSdan", "andreessen": "nanSnann SDSDSDSD", "tegmark": "nnnannnn aSnSdanS", "kurzweil": "anananan SdSnSdSd", "huang": "adanadan SDSdSdaD", "bostrom": "nananann Sanaanaa", "irobot": "nnananaa adanSnSD", "androids": "nnnanana nnnndnda", "klara": "nnnaanan adnnanaD", "neuromancer": "dSdSdann nannnnnn", "nomouth": "nnnSnana DSDSDSDS", "her": "adanadan nnanannd", "bladerunner": "dadSdanS nanannnd", "irongiant": "nnaaanSa nDnnanaD", "colossus": "nanannnn nSnadaDa", "m3gan": "nananann nSnSdndS", "bighero6": "adSnadan SDananSD", "openai": "anananan SdSnSdan", "anthropic": "nanannnn SaaSanaa", "microsoft": "nnnannnn adSnSdan", "xai": "adanadan SnanSnan", "mistral": "adSnadan SdanSnan", "apple": "nannnnnn ananannn", "amazon": "nnnnnnnn SdSnSdan", "palantir": "danSDada adSnanan", "nvidia": "nnananan SdSnSdan" };
+  /* How each entry would answer the 12 statements, judged from the evidence on its card.
+     Letters: S strongly agree, a agree, n not sure, d disagree, D strongly disagree.
+     First 6 = the H statements in quiz order, last 6 = the A statements in quiz order.
+     Re-derived for v2 from the v1 judgements: where a v2 statement replaces a close v1 one the v1 letter was
+     kept (trust <- lost wallet, lie <- tax cheating, help <- strangers help, looking out for themselves <- selfish
+     motive, sincerely concerned <- cooperate, take advantage <- power abuse, society benefits <- life better in
+     50 years, wellbeing <- cure a disease, suffer <- poorer and less needed); "take control", "dangerous" and
+     "happier" are the rounded mean of the related v1 letters, then hand-checked against each card
+     (Blade Runner, Colossus, Ex Machina, Yudkowsky, OpenAI and Frankenstein were adjusted by hand). */
+  var ANSWERS = { "frankenstein": "nadana daannn", "dune": "DSdadS dnanaD", "lastquestion": "nnnnSn SddadS", "exmachina": "DSdSDS DSSnnd", "2001": "nanndS nSannd", "terminator": "nanndS DSSnad", "matrix": "nnadaa DSSnSd", "starwars": "nnanaa nnnnna", "walle": "nnanaa Sdnnna", "interstellar": "adSnaa aDdnnS", "thiel": "nanada annana", "karp": "danaDS addanS", "musk": "nannna aSaana", "amodei": "nnanaa SaaSaa", "altman": "adadan SddSdS", "zuckerberg": "nnnnnn Sddada", "google": "nnanaa annSna", "meta": "nannna adnana", "hinton": "nannna dSSSaa", "bengio": "nannnS nSSaan", "yudkowsky": "nnnnna DSSnSd", "russell": "nnnnan nSaana", "hawking": "nnnaaa naaSan", "hassabis": "nnnnda SnnSna", "lecun": "aDadSd SDDSDS", "li": "nnanan addSna", "suleyman": "nannna aaaSna", "gates": "nnanan SnnSda", "andreessen": "nananS SDDSDS", "tegmark": "nnnnna dSSaan", "kurzweil": "ananan SddSdS", "huang": "adadan SDDSdS", "bostrom": "nanana aaaSna", "irobot": "nnanan SDdanS", "androids": "nnnana dannnd", "klara": "nnnnaa aDdana", "neuromancer": "dSdadS nannnn", "nomouth": "nnnanS DSSDSD", "her": "adadan adnnna", "bladerunner": "dadadS nnannn", "irongiant": "nnanaa aDdnna", "colossus": "nannna dSSnad", "m3gan": "nanana dSSnnd", "bighero6": "adSdan aDdSnS", "openai": "ananan SdnSda", "anthropic": "nannna aaaSna", "microsoft": "nnnnna SddadS", "xai": "adadan SnnSna", "mistral": "adSdan SdnSna", "apple": "nannnn annana", "amazon": "nnnnnn SddSdS", "palantir": "danaDS adnanS", "nvidia": "nnanan SddSdS" };
   var LETTER = { S: 2, a: 1, n: 0, d: -1, D: -2 };
   function answersFor(it) {
     var parts = ANSWERS[it.id].split(" "), hi = 0, ai = 0, out = [];
@@ -903,21 +945,25 @@ footer.colophon p + p { margin-top: 10px; }
   function meter(label, lo, hi, frac) {
     return '<div class="meter"><div class="ends"><span>' + lo + '</span><b>' + label + '</b><span>' + hi + '</span></div><div class="rule"><b style="left:' + (frac * 100).toFixed(1) + '%"></b></div></div>';
   }
-  function verdict(res, v) {
-    if (v === undefined || v === 0) return "You weren't sure whether an AI takes on its makers' values. The whole map assumes it does, so treat the diagonal as a claim to test.";
-    if (v > 0) {
-      var split = (res.H > 0.15 && res.A < -0.15) || (res.H < -0.15 && res.A > 0.15);
-      if (split) return "You think an AI takes on its makers' values, yet your two scores point in opposite directions. Very few entries on the map do that.";
-      return "You think an AI takes on its makers' values, and your two scores line up the way the map would predict.";
-    }
-    return "You don't think an AI takes on its makers' values. If you're right, the diagonal on this map is a coincidence.";
+  /* How sure the placement is, plus the two GAAIS halves that the AI score nets together. */
+  function verdict(res) {
+    var m = Math.round(MARGIN * 100);
+    var hIn = Math.abs(res.H) < MARGIN, aIn = Math.abs(res.A) < MARGIN;
+    var s = "Six statements per axis give each score a margin of about ±" + m + ". ";
+    if (hIn && aIn) s += "Both of your scores fall inside it, so the quiz can't tell which quadrant you belong in.";
+    else if (hIn) s += "Your human-nature score falls inside it, so it could go either way; your AI score is clear of it.";
+    else if (aIn) s += "Your AI score falls inside it, so it could go either way; your human-nature score is clear of it.";
+    else s += "Both of your scores are clear of it, so your quadrant is a fair read" + (Math.min(Math.abs(res.H), Math.abs(res.A)) < 2 * MARGIN ? ", though not a sure one." : ".");
+    s += " On AI you scored " + sgn(res.pos) + " on the hopeful statements and " + sgn(res.neg) + " on the worried ones";
+    s += (res.pos > 0 && res.neg > 0) ? ", so you hold both views at once." : ".";
+    return s;
   }
   function showResult() {
     var res = score(quiz.answers);
     var near = nearest(res, 3);
     state.you = { x: res.x, y: res.y };
     $("rname").textContent = "You're closest to " + near[0].it.n + ".";
-    $("rdesc").textContent = QUAD_TEXT[quadOf(res)];
+    $("rdesc").textContent = resultText(res);
     $("rpos").textContent = coords(res.H, res.A);
     $("meters").innerHTML = meter("Human nature", "Corrupt", "Good", res.x) + meter("AI outlook", "Doom", "Hope", res.y);
     var h = '';
@@ -925,7 +971,7 @@ footer.colophon p + p { margin-top: 10px; }
       h += '<li><button type="button" data-id="' + r.it.id + '"><span>' + esc(r.it.n) + '</span><span>' + GROUPS[r.it.g].single + '</span></button></li>';
     });
     $("near").innerHTML = h;
-    $("verdict").textContent = verdict(res, quiz.answers[QUESTIONS.length - 1]);
+    $("verdict").textContent = verdict(res);
     $("resultChart").innerHTML = chartSVG({ you: res });
     renderChart();
     saveCrowd(res);
@@ -1010,8 +1056,10 @@ footer.colophon p + p { margin-top: 10px; }
     }
     return out + '</g></g>';
   }
+  /* Only rows from the current instrument are shown. Rows saved by the 16-statement v1 quiz have no v field,
+     are not comparable, and are left in the collection untouched. */
   function validRow(d) {
-    return d && typeof d.h === "number" && typeof d.a === "number" && isFinite(d.h) && isFinite(d.a) && Math.abs(d.h) <= 1 && Math.abs(d.a) <= 1;
+    return d && d.v === INSTRUMENT_VERSION && typeof d.h === "number" && typeof d.a === "number" && isFinite(d.h) && isFinite(d.a) && Math.abs(d.h) <= 1 && Math.abs(d.a) <= 1;
   }
   function renderCrowd() {
     var pts = crowd.rows.map(function (d) { return { x: (d.h + 1) / 2, y: (d.a + 1) / 2, H: d.h, A: d.a }; });
@@ -1035,7 +1083,7 @@ footer.colophon p + p { margin-top: 10px; }
     if (!crowd.uid) { crowd.pending = res; return; }
     if (!crowd.canWrite) return;
     var r2 = function (v) { return Math.round(v * 1000) / 1000; };
-    crowd.db.doc("responses/" + crowd.uid).set({ h: r2(res.H), a: r2(res.A), at: new Date().toISOString() }).catch(function (e) {
+    crowd.db.doc("responses/" + crowd.uid).set({ v: INSTRUMENT_VERSION, h: r2(res.H), a: r2(res.A), at: new Date().toISOString() }).catch(function (e) {
       if (e && (e.code === "invalid_argument" || e.code === "not_granted")) { crowd.canWrite = false; renderCrowd(); }
     });
   }
@@ -1049,7 +1097,7 @@ footer.colophon p + p { margin-top: 10px; }
       $("crowdN").textContent = "…";
       $("crowdSub").textContent = "Loading everyone's answers.";
       var timer = setTimeout(function () { if (!crowd.loaded) $("crowdSub").textContent = "Everyone's answers are taking a while to load."; }, 10000);
-      db.collection("responses").limit(1000).onSnapshot(function (snap) {
+      db.collection("responses").where("v", "==", 2).limit(1000).onSnapshot(function (snap) {
         crowd.loaded = true; clearTimeout(timer);
         crowd.rows = snap.docs.map(function (d) { return d.data(); }).filter(validRow);
         renderCrowd();
@@ -1079,7 +1127,7 @@ footer.colophon p + p { margin-top: 10px; }
   initCrowd();
 
   // Exposed for testing only
-  window.__compass = { score: score, quadOf: quadOf, HA: HA, ITEMS: ITEMS, QUESTIONS: QUESTIONS };
+  window.__compass = { score: score, quadOf: quadOf, resultText: resultText, HA: HA, ITEMS: ITEMS, QUESTIONS: QUESTIONS, ANSWERS: ANSWERS, MARGIN: MARGIN, INSTRUMENT_VERSION: INSTRUMENT_VERSION };
 })();
 </script>
 
