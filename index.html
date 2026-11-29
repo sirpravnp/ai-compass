@@ -411,20 +411,20 @@ footer.colophon p + p { margin-top: 10px; }
       <div class="head">
         <h2 id="axes-h">How the axes work</h2>
         <div class="prose">
-          <p>Every story about AI is also a story about people. Mary Shelley's creature turns murderous after the people around him reject him. HAL kills the Discovery crew while trying to follow orders that contradict each other.</p>
-          <p>People building AI today do something similar. Their forecasts about machines carry their beliefs about people, especially whether people with power tend to help or to grab.</p>
-          <p>Each axis is measured by eight statements, half worded so that agreeing moves you one way and half the other. The human-nature statements follow the shape of Wrightsman's Philosophies of Human Nature scale and the long-running survey question of whether most people can be trusted. The AI statements follow the General Attitudes towards AI Scale. Each entry on the map was placed by answering those statements the way its card's evidence suggests, and scored the same way your answers are.</p>
+          <p>Most stories about AI are also stories about people. In Mary Shelley's novel, the creature turns violent after the people around him reject him. In 2001, HAL kills the Discovery crew while trying to carry out orders that conflict.</p>
+          <p>People who build AI today may do something similar. Their forecasts about machines may rest partly on their beliefs about people, in particular whether people who gain power tend to use it for others or for themselves. This site asks whether that link holds, and how strongly.</p>
+          <p>Each axis is measured by a short set of statements. Half are worded so that agreeing moves you one way, and half so that agreeing moves you the other. The human-nature statements are modeled on Wrightsman's Philosophies of Human Nature scale and on the long-running survey question of whether most people can be trusted. The AI statements are modeled on the General Attitudes towards AI Scale. We placed each entry on the map by answering the same statements as its card's evidence suggests, then scored those answers the same way as yours. The placements are our judgment, not the subjects' own answers.</p>
         </div>
       </div>
       <div class="axes">
         <div class="axis">
           <h3>Human nature <span class="label">&#xB7; left to right</span></h3>
-          <p>Left to themselves, are people mostly cruel and self-serving, or mostly decent?</p>
+          <p>Left to themselves, do people tend toward cruelty and self-interest, or toward decency?</p>
           <div class="scale"><span>Corrupt</span><span>Good</span></div>
         </div>
         <div class="axis">
           <h3>AI outlook <span class="label">&#xB7; bottom to top</span></h3>
-          <p>Does building minds smarter than ours end badly, or make life better?</p>
+          <p>Will building minds more capable than ours go badly for us, or improve our lives?</p>
           <div class="scale"><span>Doom</span><span>Hope</span></div>
         </div>
       </div>
@@ -436,8 +436,8 @@ footer.colophon p + p { margin-top: 10px; }
       <div class="head">
         <h2 id="findings-h">What the map shows</h2>
         <div class="prose">
-          <p>The entries run roughly from bottom left to top right. Books and movies that distrust people tend to distrust the machines those people build, and the ones that trust people imagine machines worth trusting.</p>
-          <p>The pattern is weaker for real people and companies, and one corner of the map has no fiction in it at all.</p>
+          <p>The entries run roughly from bottom left to top right. The pattern is clearest in fiction. Books and films that distrust people usually distrust the machines those people build, and those that trust people tend to imagine machines that can be trusted.</p>
+          <p>For real people and companies the pattern is weaker, and one corner of the map has no fiction in it at all. We chose and placed every entry ourselves, so the map can suggest a link but cannot establish one.</p>
         </div>
       </div>
       <div class="quads" id="quads"></div>
@@ -967,10 +967,10 @@ footer.colophon p + p { margin-top: 10px; }
     var Q = { nw: [], ne: [], sw: [], se: [], mid: [] };
     all.forEach(function (c) { Q[quadOf(c)].push(c.it); });
     var defs = [
-      { k: "nw", name: "Skeptical of people, hopeful about AI", text: "If we cannot be trusted, perhaps what we build can be, so long as the right hands are on it.", hl: true },
-      { k: "ne", name: "Trust people, hopeful about AI", text: "Decent makers build decent machines, and AI becomes our better nature given a longer reach." },
-      { k: "sw", name: "Skeptical of people, worried about AI", text: "The flaw passes from maker to made, and the machine does what we would have done with its power." },
-      { k: "se", name: "Trust people, worried about AI", text: "Good people can still lose to what they make, which may be the hardest story to believe and the reason so few tell it." }
+      { k: "nw", name: "Skeptical of people, hopeful about AI", text: "People may not be trustworthy, but what they build could be, provided the right people control it.", hl: true },
+      { k: "ne", name: "Trust people, hopeful about AI", text: "Decent people build decent machines, and AI extends what people already do well." },
+      { k: "sw", name: "Skeptical of people, worried about AI", text: "The makers' flaws carry over to the machine, which then does what people would do with that much power." },
+      { k: "se", name: "Trust people, worried about AI", text: "Good people can still lose control of what they build. Few stories take this view, perhaps because it is the hardest to believe." }
     ];
     var h = '';
     defs.forEach(function (d) {
