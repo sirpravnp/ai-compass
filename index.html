@@ -185,11 +185,11 @@ svg .you-lbl { font: 600 12px var(--font-body); fill: var(--accent); paint-order
 .linkbtn:hover { color: var(--accent); }
 
 /* Index */
-.gaz { margin-top: 48px; }
-.gaz-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 32px; }
-.gaz-col h4 { margin: 0 0 4px; font-family: var(--font-body); font-weight: 600; font-size: 15px; }
+.gaz { margin-top: 32px; }
+.gaz-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.gaz-col h4 { margin: 0 0 2px; font-family: var(--font-body); font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
 .gaz ul { list-style: none; margin: 0; padding: 0; }
-.gaz li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 9px 0; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+.gaz li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 5px 0; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 13.5px; line-height: 1.35; }
 .gaz li button span:last-child { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gaz li button:hover span:first-child, .gaz li button[aria-current="true"] span:first-child { color: var(--accent); }
 .gaz li button[aria-current="true"] { border-bottom-color: var(--accent); }
@@ -255,18 +255,6 @@ svg.crowd .pt .sym { opacity: 0.55; }
 .crowd-link { margin-top: 16px; font-size: 15px; }
 
 /* Findings */
-.quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.quad { padding: 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.quad p { color: var(--muted); }
-.quad:nth-child(1), .quad:nth-child(2) { border-bottom: 1px solid var(--line); }
-.quad:nth-child(odd) { border-right: 1px solid var(--line); }
-.quad h3 { font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 1.35; }
-.quad .count { font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: var(--accent); margin-left: 6px; }
-.quad .members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.chip { font-size: 13.5px; padding: 3px 11px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; }
-.chip.real { border-style: dashed; border-color: var(--muted); }
-.quad.hl { background: var(--accent-soft); }
-.finding { margin-top: 44px; }
 
 footer.colophon { border-top: 1px solid var(--line); background: var(--surface); padding-block: 40px 64px; font-size: 14px; color: var(--muted); }
 footer.colophon .wrap p { max-width: var(--measure); }
@@ -290,9 +278,7 @@ footer.colophon p + p { margin-top: 10px; }
   body { font-size: 16px; }
   .hero { padding-block: 44px 40px; }
   section.block { padding-block: 48px; }
-  .axes, .quads, .gaz-cols { grid-template-columns: minmax(0, 1fr); }
-  .quad:nth-child(odd) { border-right: 0; }
-  .quad:nth-child(3) { border-bottom: 1px solid var(--line); }
+  .axes, .gaz-cols { grid-template-columns: minmax(0, 1fr); }
   .opts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .qlive { max-width: 280px; }
   .opt { justify-content: flex-start; min-height: 50px; padding: 0 16px; }
@@ -310,7 +296,6 @@ footer.colophon p + p { margin-top: 10px; }
       <a href="#map">Map</a>
       <a href="#quiz">Quiz</a>
       <a href="#axes" class="hide-sm">Axes</a>
-      <a href="#findings">Findings</a>
     </nav>
   </div>
 </header>
@@ -432,18 +417,6 @@ footer.colophon p + p { margin-top: 10px; }
     </div>
   </section>
 
-  <section class="block" id="findings" aria-labelledby="findings-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="findings-h">What the map shows</h2>
-        <div class="prose">
-          <p>The entries run roughly from bottom left to top right. The pattern is clearest in fiction. Books and films that distrust people usually distrust the machines those people build, and those that trust people tend to imagine machines that can be trusted.</p>
-          <p>For real people and companies the pattern is weaker, and one corner of the map has no fiction in it at all. We chose and placed every entry ourselves, so the map can suggest a link but cannot establish one.</p>
-        </div>
-      </div>
-      <div class="quads" id="quads"></div>
-    </div>
-  </section>
 </main>
 
 <footer class="colophon">
@@ -1008,26 +981,6 @@ footer.colophon p + p { margin-top: 10px; }
     catch (err) { done(false); }
   });
 
-  /* ---------- Findings ---------- */
-  function renderFindings() {
-    var all = ITEMS.map(function (it) { var c = HA(it); c.it = it; return c; });
-    var Q = { nw: [], ne: [], sw: [], se: [], mid: [] };
-    all.forEach(function (c) { Q[quadOf(c)].push(c.it); });
-    var defs = [
-      { k: "nw", name: "Skeptical of people, hopeful about AI", text: "People may not be trustworthy, but what they build could be, provided the right people control it.", hl: true },
-      { k: "ne", name: "Trust people, hopeful about AI", text: "Decent people build decent machines, and AI extends what people already do well." },
-      { k: "sw", name: "Skeptical of people, worried about AI", text: "The makers' flaws carry over to the machine, which then does what people would do with that much power." },
-      { k: "se", name: "Trust people, worried about AI", text: "Good people can still lose control of what they build. Few stories take this view, perhaps because it is the hardest to believe." }
-    ];
-    var h = '';
-    defs.forEach(function (d) {
-      var list = Q[d.k];
-      h += '<div class="quad' + (d.hl ? " hl" : "") + '"><h3>' + d.name + '<span class="count">' + list.length + '</span></h3><p>' + d.text + '</p><div class="members">';
-      list.forEach(function (it) { h += '<span class="chip' + (isFiction(it) ? "" : " real") + '">' + esc(it.n) + '</span>'; });
-      h += '</div></div>';
-    });
-    $("quads").innerHTML = h;
-  }
 
   /* ---------- Crowd heat map ---------- */
   var crowd = { db: null, uid: null, canWrite: true, pending: null, rows: [], loaded: false };
@@ -1124,7 +1077,6 @@ footer.colophon p + p { margin-top: 10px; }
   renderChart();
   renderNote();
   renderQuestion(false);
-  renderFindings();
   initCrowd();
 
   // Exposed for testing only
