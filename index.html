@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Books, movies, AI builders and companies plotted by how they see human nature and AI, with a quiz to place yourself.">
+<link rel="canonical" href="https://sirpravnp.github.io/ai-compass/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The AI Compass">
+<meta property="og:title" content="The AI Compass: machines are drawn in our image">
+<meta property="og:description" content="Where do you stand on human nature and AI? Place yourself among books, films, builders and companies.">
+<meta property="og:url" content="https://sirpravnp.github.io/ai-compass/">
+<meta property="og:image" content="https://sirpravnp.github.io/ai-compass/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI Compass: machines are drawn in our image">
+<meta name="twitter:image" content="https://sirpravnp.github.io/ai-compass/og-image.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>The AI Compass</title>
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -19,44 +32,16 @@
   --line: #e3e6eb;
   --accent: #2346c8;
   --accent-soft: #edf1fc;
+  --heat: #e0442b;
   --c-book: #b0532c;
-  --c-movie: #7b4fb5;
+  --c-movie: #c0306a;
   --c-person: #18806a;
   --c-company: #9a7412;
   --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --measure: 64ch;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1116;
-    --surface: #151a21;
-    --ink: #e7eaf0;
-    --muted: #98a1b0;
-    --line: #262d38;
-    --accent: #8aa2ff;
-    --accent-soft: #1a2240;
-    --c-book: #e58a63;
-    --c-movie: #b393ec;
-    --c-person: #4cc3a6;
-    --c-company: #d6b24f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1116;
-  --surface: #151a21;
-  --ink: #e7eaf0;
-  --muted: #98a1b0;
-  --line: #262d38;
-  --accent: #8aa2ff;
-  --accent-soft: #1a2240;
-  --c-book: #e58a63;
-  --c-movie: #b393ec;
-  --c-person: #4cc3a6;
-  --c-company: #d6b24f;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -200,11 +185,17 @@ svg .you-lbl { font: 600 12px var(--font-body); fill: var(--accent); paint-order
 .linkbtn:hover { color: var(--accent); }
 
 /* Index */
-.gaz { margin-top: 48px; }
-.gaz-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 32px; }
-.gaz-col h4 { margin: 0 0 4px; font-family: var(--font-body); font-weight: 600; font-size: 15px; }
+.gaz { margin-top: 24px; }
+.gaz > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+.gaz > summary::-webkit-details-marker { display: none; }
+.gaz > summary::after { content: "+"; font-family: var(--font-mono); }
+.gaz[open] > summary::after { content: "\2212"; }
+.gaz > summary:hover { color: var(--ink); border-color: var(--ink); }
+.gaz[open] > summary { margin-bottom: 16px; }
+.gaz-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.gaz-col h4 { margin: 0 0 2px; font-family: var(--font-body); font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: .02em; }
 .gaz ul { list-style: none; margin: 0; padding: 0; }
-.gaz li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 9px 0; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+.gaz li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 5px 0; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 13.5px; line-height: 1.35; }
 .gaz li button span:last-child { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gaz li button:hover span:first-child, .gaz li button[aria-current="true"] span:first-child { color: var(--accent); }
 .gaz li button[aria-current="true"] { border-bottom-color: var(--accent); }
@@ -252,30 +243,31 @@ svg .you-lbl { font: 600 12px var(--font-body); fill: var(--accent); paint-order
 .result-chart { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .result-chart svg { display: block; width: 100%; height: auto; }
 
+/* Crowd heat map */
+.crowd-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.crowd-side { display: flex; flex-direction: column; gap: 14px; }
+.crowd-n { font-family: var(--font-display); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+.crowd-side .sub { color: var(--muted); font-size: 15px; }
+.crowd-quads { list-style: none; margin: 8px 0 0; padding: 0; }
+.crowd-quads li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.crowd-quads .qrow { display: flex; justify-content: space-between; gap: 12px; }
+.crowd-quads .pct { font-variant-numeric: tabular-nums; color: var(--muted); }
+.crowd-quads .track { height: 4px; border-radius: 2px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.crowd-quads .track b { display: block; height: 100%; background: var(--heat); border-radius: 2px; }
+.heat-key { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.heat-key i { width: 96px; height: 8px; border-radius: 4px; background: linear-gradient(to right, color-mix(in srgb, var(--heat) 8%, var(--bg)), var(--heat)); }
+svg .heat { fill: var(--heat); }
+svg.crowd .pt .sym { opacity: 0.55; }
+.crowd-link { margin-top: 16px; font-size: 15px; }
+
 /* Findings */
-.quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.quad { padding: 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.quad p { color: var(--muted); }
-.quad:nth-child(1), .quad:nth-child(2) { border-bottom: 1px solid var(--line); }
-.quad:nth-child(odd) { border-right: 1px solid var(--line); }
-.quad h3 { font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 1.35; }
-.quad .count { font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: var(--accent); margin-left: 6px; }
-.quad .members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.chip { font-size: 13.5px; padding: 3px 11px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; }
-.chip.real { border-style: dashed; border-color: var(--muted); }
-.quad.hl { background: var(--accent-soft); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 44px 0 0; }
-.stat { border-top: 1px solid var(--ink); padding-top: 14px; }
-.stat .n { font-family: var(--font-display); font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
-.stat .l { font-size: 14.5px; color: var(--muted); margin-top: 10px; max-width: 30ch; }
-.finding { margin-top: 44px; }
 
 footer.colophon { border-top: 1px solid var(--line); background: var(--surface); padding-block: 40px 64px; font-size: 14px; color: var(--muted); }
 footer.colophon .wrap p { max-width: var(--measure); }
 footer.colophon p + p { margin-top: 10px; }
 
 @media (max-width: 860px) {
-  .chart-grid, .result, .qgrid, footer.colophon .wrap { grid-template-columns: minmax(0, 1fr); }
+  .chart-grid, .crowd-grid, .result, .qgrid, footer.colophon .wrap { grid-template-columns: minmax(0, 1fr); }
   .note {
     position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 20;
     max-height: 64vh; overflow-y: auto; border-radius: 14px 14px 0 0;
@@ -292,9 +284,7 @@ footer.colophon p + p { margin-top: 10px; }
   body { font-size: 16px; }
   .hero { padding-block: 44px 40px; }
   section.block { padding-block: 48px; }
-  .axes, .quads, .stats, .gaz-cols { grid-template-columns: minmax(0, 1fr); }
-  .quad:nth-child(odd) { border-right: 0; }
-  .quad:nth-child(3) { border-bottom: 1px solid var(--line); }
+  .axes, .gaz-cols { grid-template-columns: minmax(0, 1fr); }
   .opts { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .qlive { max-width: 280px; }
   .opt { justify-content: flex-start; min-height: 50px; padding: 0 16px; }
@@ -312,7 +302,6 @@ footer.colophon p + p { margin-top: 10px; }
       <a href="#map">Map</a>
       <a href="#quiz">Quiz</a>
       <a href="#axes" class="hide-sm">Axes</a>
-      <a href="#findings">Findings</a>
     </nav>
   </div>
 </header>
@@ -342,9 +331,10 @@ footer.colophon p + p { margin-top: 10px; }
         </div>
         <article class="note" id="note" aria-live="polite"></article>
       </div>
-      <div class="gaz">
+      <details class="gaz">
+        <summary>Browse every entry</summary>
         <div class="gaz-cols" id="gaz"></div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -352,7 +342,7 @@ footer.colophon p + p { margin-top: 10px; }
     <div class="wrap">
       <div class="head">
         <h2 id="quiz-h">Where would you go?</h2>
-        <p>Seventeen statements. Every book, movie, person and company on the map was scored on the same sixteen statements you answer here.</p>
+        <p>Twelve statements, six about people and six about AI. Every book, movie, person and company on the map was scored on the same twelve statements you answer here.</p>
       </div>
       <div class="quiz" id="quizBox">
         <div id="qPane">
@@ -377,6 +367,7 @@ footer.colophon p + p { margin-top: 10px; }
               <p class="label near-h">Nearest on the map</p>
               <ul class="near" id="near"></ul>
               <div class="verdict" id="verdict"></div>
+              <p class="crowd-link" id="crowdLink" hidden><a href="#crowd">See where everyone else lands</a></p>
               <div class="ractions">
                 <button class="btn" id="copy" type="button">Copy my result</button>
                 <button class="btn ghost" id="again" type="button">Start over</button>
@@ -390,44 +381,48 @@ footer.colophon p + p { margin-top: 10px; }
     </div>
   </section>
 
+  <section class="block" id="crowd" aria-labelledby="crowd-h" hidden>
+    <div class="wrap">
+      <div class="head">
+        <h2 id="crowd-h">Where everyone lands</h2>
+        <p>Each finished quiz adds one anonymous point to this map, and the hotter a patch, the more people landed there. Taking the quiz again moves your point instead of adding a second one.</p>
+      </div>
+      <div class="crowd-grid">
+        <div class="chart-sheet" id="crowdChart"></div>
+        <div class="crowd-side">
+          <p class="crowd-n" id="crowdN" aria-live="polite"></p>
+          <p class="sub" id="crowdSub"></p>
+          <div class="heat-key" aria-hidden="true"><span>Fewer</span><i></i><span>More</span></div>
+          <ul class="crowd-quads" id="crowdQuads"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="axes" aria-labelledby="axes-h">
     <div class="wrap">
       <div class="head">
         <h2 id="axes-h">How the axes work</h2>
         <div class="prose">
-          <p>Every story about AI is also a story about people. Mary Shelley's creature turns murderous after the people around him reject him. HAL kills the Discovery crew while trying to follow orders that contradict each other.</p>
-          <p>People building AI today do something similar. Their forecasts about machines carry their beliefs about people, especially whether people with power tend to help or to grab.</p>
-          <p>Each axis is measured by eight statements, half worded so that agreeing moves you one way and half the other. The human-nature statements follow the shape of Wrightsman's Philosophies of Human Nature scale and the long-running survey question of whether most people can be trusted. The AI statements follow the General Attitudes towards AI Scale. Each entry on the map was placed by answering those statements the way its card's evidence suggests, and scored the same way your answers are.</p>
+          <p>Most stories about AI are also stories about people. In Mary Shelley's novel, the creature turns violent after the people around him reject him. In 2001, HAL kills the Discovery crew while trying to carry out orders that conflict.</p>
+          <p>People who build AI today may do something similar. Their forecasts about machines may rest partly on their beliefs about people, in particular whether people who gain power tend to use it for others or for themselves. This site asks whether that link holds, and how strongly.</p>
         </div>
       </div>
       <div class="axes">
         <div class="axis">
           <h3>Human nature <span class="label">&#xB7; left to right</span></h3>
-          <p>Left to themselves, are people mostly cruel and self-serving, or mostly decent?</p>
+          <p>Left to themselves, do people tend toward cruelty and self-interest, or toward decency?</p>
           <div class="scale"><span>Corrupt</span><span>Good</span></div>
         </div>
         <div class="axis">
           <h3>AI outlook <span class="label">&#xB7; bottom to top</span></h3>
-          <p>Does building minds smarter than ours end badly, or make life better?</p>
+          <p>Will building minds more capable than ours go badly for us, or improve our lives?</p>
           <div class="scale"><span>Doom</span><span>Hope</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="findings" aria-labelledby="findings-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="findings-h">What the map shows</h2>
-        <div class="prose">
-          <p>The entries run roughly from bottom left to top right. Books and movies that distrust people tend to distrust the machines those people build, and the ones that trust people imagine machines worth trusting.</p>
-          <p>The pattern is weaker for real people and companies, and one corner of the map has no fiction in it at all.</p>
-        </div>
-      </div>
-      <div class="quads" id="quads"></div>
-      <div class="stats" id="stats"></div>
-    </div>
-  </section>
 </main>
 
 <footer class="colophon">
@@ -563,24 +558,33 @@ footer.colophon p + p { margin-top: 10px; }
     {"id": "nvidia", "n": "NVIDIA", "short": "NVIDIA", "g": "company", "x": 226, "y": 85, "meta": "Chipmaker \u00b7 GPUs behind most AI training", "why": "NVIDIA calls AI the most important technology of our time and sells the hardware and open tools to build it everywhere. It treats harm and misuse as engineering problems to solve with guardrails.", "q": {"text": "AI, the most important technology of our time, is turbocharging innovation across every facet of society.", "by": "NVIDIA blog, \"How Nations Are Deploying AI for Strategic Priorities,\" July 2026", "url": "https://blogs.nvidia.com/blog/what-is-sovereign-ai/"}}
   ];
 
+  /* Instrument v2: 12 statements, 6 per axis, 3 of each 6 reverse-keyed (s: -1), alternating H and A.
+     What is validated and what is adapted:
+     - A axis: wording taken from the 20-item General Attitudes towards AI Scale (Schepman & Rodway 2020;
+       "Artificial Intelligence" shortened to "AI"). sub "pos" items come from its positive subscale, "neg" from
+       its negative subscale. GAAIS treats these as two correlated factors, not one bipolar scale; the site nets
+       them into one outlook score (a simplification) and reports both halves separately in the result. Whether
+       each item is among those kept in the Short GAAIS-10 was not verified, and 3 items per subscale is not a
+       validated administration of either form.
+     - H axis: "can be trusted" and "looking out for themselves" recast the standard survey questions on
+       generalized trust and helpfulness (GSS/World Values Survey style) from forced choice into agree/disagree;
+       "take advantage" follows Rosenberg's Faith in People item; the lie, help and concern statements are
+       modelled on the trustworthiness and altruism subscales of Wrightsman's Philosophies of Human Nature
+       (1964), whose full item text is not freely available. None of this is a validated scale as combined here. */
+  var INSTRUMENT_VERSION = 2;
   var QUESTIONS = [
-    { t: "If you lost your wallet in a big city, you'd probably get it back.", axis: "H", s: 1 },
-    { t: "AI will help cure at least one major disease in my lifetime.", axis: "A", s: 1 },
-    { t: "Most people would cheat on their taxes if they knew they'd never be caught.", axis: "H", s: -1 },
-    { t: "Once AI is smarter than us, we won't be able to switch it off.", axis: "A", s: -1 },
-    { t: "In an emergency, strangers usually step in to help.", axis: "H", s: 1 },
-    { t: "Chatbots are making people better at their jobs.", axis: "A", s: 1 },
-    { t: "Give people power over others and most of them will abuse it.", axis: "H", s: -1 },
-    { t: "AI companies will cut corners on safety to beat each other.", axis: "A", s: -1 },
-    { t: "Left to themselves, most people would rather cooperate than exploit each other.", axis: "H", s: 1 },
-    { t: "Fifty years from now, everyday life will be better because of AI.", axis: "A", s: 1 },
-    { t: "Behind most acts of kindness there is a selfish motive.", axis: "H", s: -1 },
-    { t: "AI will leave most ordinary people poorer and less needed.", axis: "A", s: -1 },
-    { t: "People who have done terrible things can usually change.", axis: "H", s: 1 },
-    { t: "I would trust an AI doctor over a human one if its track record were better.", axis: "A", s: 1 },
-    { t: "When times get hard, people turn on whoever is different.", axis: "H", s: -1 },
-    { t: "A superintelligent AI would come to see humans as an obstacle.", axis: "A", s: -1 },
-    { t: "An AI ends up with the values of the people who build it.", axis: "T", s: 0 }
+    { t: "Most people can be trusted.", axis: "H", s: 1, src: "Generalized trust question, agree/disagree form" },
+    { t: "Much of society will benefit from a future full of AI.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" },
+    { t: "Most people would tell a lie if they could gain by it.", axis: "H", s: -1, src: "Modelled on Wrightsman PHN, trustworthiness" },
+    { t: "AI might take control of people.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "Most people will go out of their way to help someone who is in trouble.", axis: "H", s: 1, src: "Modelled on Wrightsman PHN, altruism" },
+    { t: "I think AI is dangerous.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "Most of the time, people are just looking out for themselves.", axis: "H", s: -1, src: "Survey helpfulness question, agree/disagree form" },
+    { t: "AI can have positive impacts on people's wellbeing.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" },
+    { t: "The typical person is sincerely concerned about the problems of others.", axis: "H", s: 1, src: "Modelled on Wrightsman PHN, altruism" },
+    { t: "People like me will suffer if AI is used more and more.", axis: "A", s: -1, sub: "neg", src: "GAAIS negative" },
+    { t: "If you don't watch yourself, people will take advantage of you.", axis: "H", s: -1, src: "Rosenberg Faith in People" },
+    { t: "AI systems can help people feel happier.", axis: "A", s: 1, sub: "pos", src: "GAAIS positive" }
   ];
   var OPTIONS = [
     { label: "Strongly agree", v: 2 },
@@ -589,7 +593,22 @@ footer.colophon p + p { margin-top: 10px; }
     { label: "Disagree", v: -1 },
     { label: "Strongly disagree", v: -2 }
   ];
-  var GAIN = 1.3;
+  /* Scoring. Answers run +2 (strongly agree) to -2 (strongly disagree). An axis score is
+       sum(s * answer) / (2 * items answered on that axis) * GAIN,
+     the mean keyed answer rescaled to [-1, 1]. GAIN is 1, so the score cannot leave [-1, 1] and no clamp
+     is hiding anything (the v1 instrument stretched by 1.3 and clamped). The two AI halves (sub pos/neg)
+     are also averaged separately for the result text.
+     MARGIN, the "near the middle" band, is an estimate, not a measured figure. Assumptions: mean
+     inter-item correlation r = .30 on the H axis (Wrightsman subscale reliabilities are modest) and about
+     .28 on the A axis (r = .38 within each GAAIS subscale, implied by their reported alphas of about .88
+     with 12 items and .83 with 8; roughly .21 across subscales). Spearman-Brown for 6 items:
+     alpha = 6r / (1 + 5r) = 1.8 / 2.5 = .72 (H), about .70 (A). With item SD about 1 on the -2..2 scale,
+     the SD of a 6-item mean is sqrt(r + (1 - r) / 6) = .65, i.e. .32 on the [-1, 1] axis, so the standard
+     error of measurement is .32 * sqrt(1 - .72) = .17. MARGIN = .20 is about 1.2 SEM: a score right at
+     the edge still has roughly a 1-in-8 chance of belonging on the other side, and a score inside the
+     band cannot be placed on either side. Eight items per axis would only cut the SEM to about .15. */
+  var GAIN = 1;
+  var MARGIN = 0.2;
 
   /* ---------- Geometry and scoring ---------- */
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -600,16 +619,19 @@ footer.colophon p + p { margin-top: 10px; }
   function itemCoords(it) { var c = HA(it); return coords(c.H, c.A); }
 
   function score(answers) {
-    var sum = { H: 0, A: 0 }, n = { H: 0, A: 0 };
+    var sum = { H: 0, A: 0, pos: 0, neg: 0 }, n = { H: 0, A: 0, pos: 0, neg: 0 };
     for (var i = 0; i < QUESTIONS.length; i++) {
       var q = QUESTIONS[i];
-      if (q.axis === "T" || answers[i] === undefined) continue;
+      if (answers[i] === undefined) continue;
       sum[q.axis] += q.s * answers[i];
       n[q.axis] += 2;
+      if (q.sub) { sum[q.sub] += answers[i]; n[q.sub] += 2; }
     }
     var H = n.H ? clamp((sum.H / n.H) * GAIN, -1, 1) : 0;
     var A = n.A ? clamp((sum.A / n.A) * GAIN, -1, 1) : 0;
-    return { H: H, A: A, x: (H + 1) / 2, y: (A + 1) / 2 };
+    /* pos and neg are plain agreement (unkeyed) with each GAAIS half, in [-1, 1]. */
+    return { H: H, A: A, x: (H + 1) / 2, y: (A + 1) / 2,
+      pos: n.pos ? sum.pos / n.pos : 0, neg: n.neg ? sum.neg / n.neg : 0 };
   }
   function nearest(res, k) {
     return ITEMS.map(function (it) {
@@ -618,7 +640,7 @@ footer.colophon p + p { margin-top: 10px; }
     }).sort(function (a, b) { return a.d - b.d; }).slice(0, k);
   }
   function quadOf(c) {
-    if (Math.abs(c.H) < 0.2 && Math.abs(c.A) < 0.2) return "mid";
+    if (Math.abs(c.H) < MARGIN && Math.abs(c.A) < MARGIN) return "mid";
     if (c.H >= 0 && c.A >= 0) return "ne";
     if (c.H < 0 && c.A >= 0) return "nw";
     if (c.H < 0 && c.A < 0) return "sw";
@@ -631,17 +653,25 @@ footer.colophon p + p { margin-top: 10px; }
     sw: "You're skeptical of people, and worried about AI.",
     se: "You think people are mostly decent, and you're still worried about AI."
   };
-  function pearson(list) {
-    var n = list.length, mx = 0, my = 0, sxy = 0, sxx = 0, syy = 0;
-    list.forEach(function (c) { mx += c.H; my += c.A; });
-    mx /= n; my /= n;
-    list.forEach(function (c) { sxy += (c.H - mx) * (c.A - my); sxx += (c.H - mx) * (c.H - mx); syy += (c.A - my) * (c.A - my); });
-    return sxy / Math.sqrt(sxx * syy);
+  /* The visitor's own result: an axis inside MARGIN is reported as undecided rather than forced to a side. */
+  function resultText(res) {
+    var hIn = Math.abs(res.H) < MARGIN, aIn = Math.abs(res.A) < MARGIN;
+    if (hIn && aIn) return QUAD_TEXT.mid;
+    if (hIn) return "You're near the middle on human nature, and " + (res.A > 0 ? "you expect AI to go well." : "you're worried about AI.");
+    if (aIn) return (res.H > 0 ? "You think people are mostly decent" : "You're skeptical of people") + ", and you're near the middle on AI.";
+    return QUAD_TEXT[quadOf(res)];
   }
 
-  /* How each entry would answer the 16 scored statements, judged from the evidence on its card.
-     Letters: S strongly agree, a agree, n not sure, d disagree, D strongly disagree. First 8 = human nature, last 8 = AI. */
-  var ANSWERS = { "frankenstein": "nadannnS nanadnna", "dune": "DSdSdada nnDadaDn", "lastquestion": "nnnnSnan ananSdSD", "exmachina": "DSdSDSdS nanSDnDS", "2001": "nanSdnna nSnnnnDa", "terminator": "nanSdnaa nSnSDaDS", "matrix": "nnaaadan nSnnDSDS", "starwars": "nnaaanSn nnannnan", "walle": "nnaaanSn ndnnSnan", "interstellar": "adSaanan nDananSD", "thiel": "nanadana anananan", "karp": "danSDada adSnanad", "musk": "nanannna aSaaanaa", "amodei": "nnaaanan SaaaSaan", "altman": "adanadan SdSnSdad", "zuckerberg": "nnnnnnnn adanSdad", "google": "nnaaanan Snananan", "meta": "nanannnn anananad", "hinton": "nanannnn SSaSdaaa", "bengio": "nanSnnnn aSnSnana", "yudkowsky": "nnnannnn dSdSDndS", "russell": "nnnnannn aSaannna", "hawking": "nnnaaann Sannnana", "hassabis": "nnnadnnn SnaaSnan", "lecun": "aDadSdad SDSdSDaD", "li": "nnananan Sdananad", "suleyman": "nanannnn Saaaanan", "gates": "nnananan SnanSdan", "andreessen": "nanSnann SDSDSDSD", "tegmark": "nnnannnn aSnSdanS", "kurzweil": "anananan SdSnSdSd", "huang": "adanadan SDSdSdaD", "bostrom": "nananann Sanaanaa", "irobot": "nnananaa adanSnSD", "androids": "nnnanana nnnndnda", "klara": "nnnaanan adnnanaD", "neuromancer": "dSdSdann nannnnnn", "nomouth": "nnnSnana DSDSDSDS", "her": "adanadan nnanannd", "bladerunner": "dadSdanS nanannnd", "irongiant": "nnaaanSa nDnnanaD", "colossus": "nanannnn nSnadaDa", "m3gan": "nananann nSnSdndS", "bighero6": "adSnadan SDananSD", "openai": "anananan SdSnSdan", "anthropic": "nanannnn SaaSanaa", "microsoft": "nnnannnn adSnSdan", "xai": "adanadan SnanSnan", "mistral": "adSnadan SdanSnan", "apple": "nannnnnn ananannn", "amazon": "nnnnnnnn SdSnSdan", "palantir": "danSDada adSnanan", "nvidia": "nnananan SdSnSdan" };
+  /* How each entry would answer the 12 statements, judged from the evidence on its card.
+     Letters: S strongly agree, a agree, n not sure, d disagree, D strongly disagree.
+     First 6 = the H statements in quiz order, last 6 = the A statements in quiz order.
+     Re-derived for v2 from the v1 judgements: where a v2 statement replaces a close v1 one the v1 letter was
+     kept (trust <- lost wallet, lie <- tax cheating, help <- strangers help, looking out for themselves <- selfish
+     motive, sincerely concerned <- cooperate, take advantage <- power abuse, society benefits <- life better in
+     50 years, wellbeing <- cure a disease, suffer <- poorer and less needed); "take control", "dangerous" and
+     "happier" are the rounded mean of the related v1 letters, then hand-checked against each card
+     (Blade Runner, Colossus, Ex Machina, Yudkowsky, OpenAI and Frankenstein were adjusted by hand). */
+  var ANSWERS = { "frankenstein": "nadana daannn", "dune": "DSdadS dnanaD", "lastquestion": "nnnnSn SddadS", "exmachina": "DSdSDS DSSnnd", "2001": "nanndS nSannd", "terminator": "nanndS DSSnad", "matrix": "nnadaa DSSnSd", "starwars": "nnanaa nnnnna", "walle": "nnanaa Sdnnna", "interstellar": "adSnaa aDdnnS", "thiel": "nanada annana", "karp": "danaDS addanS", "musk": "nannna aSaana", "amodei": "nnanaa SaaSaa", "altman": "adadan SddSdS", "zuckerberg": "nnnnnn Sddada", "google": "nnanaa annSna", "meta": "nannna adnana", "hinton": "nannna dSSSaa", "bengio": "nannnS nSSaan", "yudkowsky": "nnnnna DSSnSd", "russell": "nnnnan nSaana", "hawking": "nnnaaa naaSan", "hassabis": "nnnnda SnnSna", "lecun": "aDadSd SDDSDS", "li": "nnanan addSna", "suleyman": "nannna aaaSna", "gates": "nnanan SnnSda", "andreessen": "nananS SDDSDS", "tegmark": "nnnnna dSSaan", "kurzweil": "ananan SddSdS", "huang": "adadan SDDSdS", "bostrom": "nanana aaaSna", "irobot": "nnanan SDdanS", "androids": "nnnana dannnd", "klara": "nnnnaa aDdana", "neuromancer": "dSdadS nannnn", "nomouth": "nnnanS DSSDSD", "her": "adadan adnnna", "bladerunner": "dadadS nnannn", "irongiant": "nnanaa aDdnna", "colossus": "nannna dSSnad", "m3gan": "nanana dSSnnd", "bighero6": "adSdan aDdSnS", "openai": "ananan SdnSda", "anthropic": "nannna aaaSna", "microsoft": "nnnnna SddadS", "xai": "adadan SnnSna", "mistral": "adSdan SdnSna", "apple": "nannnn annana", "amazon": "nnnnnn SddSdS", "palantir": "danaDS adnanS", "nvidia": "nnanan SddSdS" };
   var LETTER = { S: 2, a: 1, n: 0, d: -1, D: -2 };
   function answersFor(it) {
     var parts = ANSWERS[it.id].split(" "), hi = 0, ai = 0, out = [];
@@ -715,7 +745,7 @@ footer.colophon p + p { margin-top: 10px; }
   function chartSVG(opts) {
     opts = opts || {};
     var L = PLOT.l, T = PLOT.t, W = PLOT.w, Hh = PLOT.h, cx = L + W / 2, cy = T + Hh / 2;
-    var s = '<svg viewBox="0 0 ' + (L + W + 24) + ' ' + (T + Hh + 34) + '" role="' + (opts.interactive ? "group" : "img") + '" aria-label="Map of books, movies, people and companies by view of human nature (left to right) and outlook on AI (bottom to top)">';
+    var s = '<svg' + (opts.heat ? ' class="crowd"' : '') + ' viewBox="0 0 ' + (L + W + 24) + ' ' + (T + Hh + 34) + '" role="' + (opts.interactive ? "group" : "img") + '" aria-label="Map of books, movies, people and companies by view of human nature (left to right) and outlook on AI (bottom to top)">';
     s += '<rect class="plot" x="' + L + '" y="' + T + '" width="' + W + '" height="' + Hh + '"/>';
     for (var i = 1; i < 10; i++) {
       if (i === 5) continue;
@@ -723,6 +753,7 @@ footer.colophon p + p { margin-top: 10px; }
       s += '<line class="grat" x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (T + Hh) + '"/>';
       s += '<line class="grat" x1="' + L + '" y1="' + gy + '" x2="' + (L + W) + '" y2="' + gy + '"/>';
     }
+    if (opts.heat) s += heatLayer(opts.heat);
     s += '<line class="midline" x1="' + cx + '" y1="' + T + '" x2="' + cx + '" y2="' + (T + Hh) + '"/>';
     s += '<line class="midline" x1="' + L + '" y1="' + cy + '" x2="' + (L + W) + '" y2="' + cy + '"/>';
     s += '<rect class="frame" x="' + L + '" y="' + T + '" width="' + W + '" height="' + Hh + '"/>';
@@ -894,21 +925,25 @@ footer.colophon p + p { margin-top: 10px; }
   function meter(label, lo, hi, frac) {
     return '<div class="meter"><div class="ends"><span>' + lo + '</span><b>' + label + '</b><span>' + hi + '</span></div><div class="rule"><b style="left:' + (frac * 100).toFixed(1) + '%"></b></div></div>';
   }
-  function verdict(res, v) {
-    if (v === undefined || v === 0) return "You weren't sure whether an AI takes on its makers' values. The whole map assumes it does, so treat the diagonal as a claim to test.";
-    if (v > 0) {
-      var split = (res.H > 0.15 && res.A < -0.15) || (res.H < -0.15 && res.A > 0.15);
-      if (split) return "You think an AI takes on its makers' values, yet your two scores point in opposite directions. Very few entries on the map do that.";
-      return "You think an AI takes on its makers' values, and your two scores line up the way the map would predict.";
-    }
-    return "You don't think an AI takes on its makers' values. If you're right, the diagonal on this map is a coincidence.";
+  /* How sure the placement is, plus the two GAAIS halves that the AI score nets together. */
+  function verdict(res) {
+    var m = Math.round(MARGIN * 100);
+    var hIn = Math.abs(res.H) < MARGIN, aIn = Math.abs(res.A) < MARGIN;
+    var s = "Six statements per axis give each score a margin of about ±" + m + ". ";
+    if (hIn && aIn) s += "Both of your scores fall inside it, so the quiz can't tell which quadrant you belong in.";
+    else if (hIn) s += "Your human-nature score falls inside it, so it could go either way; your AI score is clear of it.";
+    else if (aIn) s += "Your AI score falls inside it, so it could go either way; your human-nature score is clear of it.";
+    else s += "Both of your scores are clear of it, so your quadrant is a fair read" + (Math.min(Math.abs(res.H), Math.abs(res.A)) < 2 * MARGIN ? ", though not a sure one." : ".");
+    s += " On AI you scored " + sgn(res.pos) + " on the hopeful statements and " + sgn(res.neg) + " on the worried ones";
+    s += (res.pos > 0 && res.neg > 0) ? ", so you hold both views at once." : ".";
+    return s;
   }
   function showResult() {
     var res = score(quiz.answers);
     var near = nearest(res, 3);
     state.you = { x: res.x, y: res.y };
     $("rname").textContent = "You're closest to " + near[0].it.n + ".";
-    $("rdesc").textContent = QUAD_TEXT[quadOf(res)];
+    $("rdesc").textContent = resultText(res);
     $("rpos").textContent = coords(res.H, res.A);
     $("meters").innerHTML = meter("Human nature", "Corrupt", "Good", res.x) + meter("AI outlook", "Doom", "Hope", res.y);
     var h = '';
@@ -916,9 +951,10 @@ footer.colophon p + p { margin-top: 10px; }
       h += '<li><button type="button" data-id="' + r.it.id + '"><span>' + esc(r.it.n) + '</span><span>' + GROUPS[r.it.g].single + '</span></button></li>';
     });
     $("near").innerHTML = h;
-    $("verdict").textContent = verdict(res, quiz.answers[QUESTIONS.length - 1]);
+    $("verdict").textContent = verdict(res);
     $("resultChart").innerHTML = chartSVG({ you: res });
     renderChart();
+    saveCrowd(res);
     lastSummary = "On The AI Compass I'm closest to " + near[0].it.n + " (" + coords(res.H, res.A) + "). Also near me: " + near.slice(1).map(function (r) { return r.it.n; }).join(" and ") + ".";
     $("toast").textContent = "";
     $("qPane").hidden = true;
@@ -951,35 +987,95 @@ footer.colophon p + p { margin-top: 10px; }
     catch (err) { done(false); }
   });
 
-  /* ---------- Findings ---------- */
-  function renderFindings() {
-    var all = ITEMS.map(function (it) { var c = HA(it); c.it = it; return c; });
-    var Q = { nw: [], ne: [], sw: [], se: [], mid: [] };
-    all.forEach(function (c) { Q[quadOf(c)].push(c.it); });
-    var defs = [
-      { k: "nw", name: "Skeptical of people, hopeful about AI", text: "If we cannot be trusted, perhaps what we build can be, so long as the right hands are on it.", hl: true },
-      { k: "ne", name: "Trust people, hopeful about AI", text: "Decent makers build decent machines, and AI becomes our better nature given a longer reach." },
-      { k: "sw", name: "Skeptical of people, worried about AI", text: "The flaw passes from maker to made, and the machine does what we would have done with its power." },
-      { k: "se", name: "Trust people, worried about AI", text: "Good people can still lose to what they make, which may be the hardest story to believe and the reason so few tell it." }
-    ];
-    var h = '';
-    defs.forEach(function (d) {
-      var list = Q[d.k];
-      h += '<div class="quad' + (d.hl ? " hl" : "") + '"><h3>' + d.name + '<span class="count">' + list.length + '</span></h3><p>' + d.text + '</p><div class="members">';
-      list.forEach(function (it) { h += '<span class="chip' + (isFiction(it) ? "" : " real") + '">' + esc(it.n) + '</span>'; });
-      h += '</div></div>';
-    });
-    $("quads").innerHTML = h;
 
-    var fiction = all.filter(function (c) { return isFiction(c.it); });
-    var real = all.filter(function (c) { return !isFiction(c.it); });
-    var f = function (r) { return (r >= 0 ? "+" : "\u2212") + Math.abs(r).toFixed(2); };
-    $("stats").innerHTML =
-      '<div class="stat"><div class="n">' + f(pearson(fiction)) + '</div><p class="l">Correlation between the two axes across the ' + fiction.length + ' books and movies.</p></div>' +
-      '<div class="stat"><div class="n">' + f(pearson(real)) + '</div><p class="l">The same measure across the ' + real.length + ' people and companies.</p></div>' +
-      '<div class="stat"><div class="n">' + Q.nw.filter(isFictionC).length + '</div><p class="l">Books or movies in the top-left corner, out of ' + Q.nw.length + ' entries there.</p></div>';
+  /* ---------- Crowd heat map ---------- */
+  var crowd = { db: null, uid: null, canWrite: true, pending: null, rows: [], loaded: false };
+  function heatLayer(pts) {
+    if (!pts.length) return "";
+    var L = PLOT.l, T = PLOT.t, W = PLOT.w, Hh = PLOT.h, NX = 40, NY = 36, SIG = 0.075;
+    var grid = [], max = 0, i, j, k;
+    for (j = 0; j < NY; j++) {
+      for (i = 0; i < NX; i++) {
+        var gx = (i + 0.5) / NX, gy = (j + 0.5) / NY, v = 0;
+        for (k = 0; k < pts.length; k++) {
+          var dx = pts[k].x - gx, dy = pts[k].y - gy;
+          v += Math.exp(-(dx * dx + dy * dy) / (2 * SIG * SIG));
+        }
+        grid.push(v);
+        if (v > max) max = v;
+      }
+    }
+    var cw = W / NX, ch = Hh / NY;
+    var out = '<defs><filter id="heatBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="heatClip"><rect x="' + L + '" y="' + T + '" width="' + W + '" height="' + Hh + '"/></clipPath></defs><g clip-path="url(#heatClip)" aria-hidden="true"><g filter="url(#heatBlur)">';
+    for (j = 0; j < NY; j++) {
+      for (i = 0; i < NX; i++) {
+        var f = grid[j * NX + i] / max;
+        if (f < 0.04) continue;
+        out += '<rect class="heat" x="' + (L + i * cw).toFixed(1) + '" y="' + (T + Hh - (j + 1) * ch).toFixed(1) + '" width="' + (cw + 0.4).toFixed(1) + '" height="' + (ch + 0.4).toFixed(1) + '" fill-opacity="' + (Math.pow(f, 0.85) * 0.78).toFixed(3) + '"/>';
+      }
+    }
+    return out + '</g></g>';
   }
-  function isFictionC(it) { return isFiction(it); }
+  /* Only rows from the current instrument are shown. Rows saved by the 16-statement v1 quiz have no v field,
+     are not comparable, and are left in the collection untouched. */
+  function validRow(d) {
+    return d && d.v === INSTRUMENT_VERSION && typeof d.h === "number" && typeof d.a === "number" && isFinite(d.h) && isFinite(d.a) && Math.abs(d.h) <= 1 && Math.abs(d.a) <= 1;
+  }
+  function renderCrowd() {
+    var pts = crowd.rows.map(function (d) { return { x: (d.h + 1) / 2, y: (d.a + 1) / 2, H: d.h, A: d.a }; });
+    var n = pts.length;
+    $("crowdChart").innerHTML = chartSVG({ heat: pts, you: state.you, noLabels: true });
+    $("crowdN").textContent = n ? n.toLocaleString() : "0";
+    var sub = n === 0 ? "No one has finished the quiz here yet. Yours will be the first point."
+      : (n === 1 ? "person has" : "people have") + " finished the quiz here.";
+    if (!crowd.canWrite) sub += " Your own answers can't be added from this view.";
+    $("crowdSub").textContent = sub;
+    var defs = [["ne", "Trust people, hopeful about AI"], ["nw", "Skeptical of people, hopeful about AI"], ["se", "Trust people, worried about AI"], ["sw", "Skeptical of people, worried about AI"], ["mid", "Near the middle on both"]];
+    var counts = { ne: 0, nw: 0, se: 0, sw: 0, mid: 0 };
+    pts.forEach(function (p) { counts[quadOf(p)]++; });
+    $("crowdQuads").innerHTML = n ? defs.map(function (d) {
+      var pct = Math.round(100 * counts[d[0]] / n);
+      return '<li><div class="qrow"><span>' + d[1] + '</span><span class="pct">' + pct + '%</span></div><div class="track"><b style="width:' + pct + '%"></b></div></li>';
+    }).join("") : "";
+  }
+  function saveCrowd(res) {
+    if (!crowd.db) return;
+    if (!crowd.uid) { crowd.pending = res; return; }
+    if (!crowd.canWrite) return;
+    var r2 = function (v) { return Math.round(v * 1000) / 1000; };
+    crowd.db.doc("responses/" + crowd.uid).set({ v: INSTRUMENT_VERSION, h: r2(res.H), a: r2(res.A), at: new Date().toISOString() }).catch(function (e) {
+      if (e && (e.code === "invalid_argument" || e.code === "not_granted")) { crowd.canWrite = false; renderCrowd(); }
+    });
+  }
+  function initCrowd() {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("db").then(function (db) {
+      if (!db) return;
+      crowd.db = db;
+      $("crowd").hidden = false;
+      $("crowdLink").hidden = false;
+      $("crowdN").textContent = "…";
+      $("crowdSub").textContent = "Loading everyone's answers.";
+      var timer = setTimeout(function () { if (!crowd.loaded) $("crowdSub").textContent = "Everyone's answers are taking a while to load."; }, 10000);
+      db.collection("responses").where("v", "==", 2).limit(1000).onSnapshot(function (snap) {
+        crowd.loaded = true; clearTimeout(timer);
+        crowd.rows = snap.docs.map(function (d) { return d.data(); }).filter(validRow);
+        renderCrowd();
+      }, function () {
+        clearTimeout(timer);
+        $("crowdSub").textContent = "Everyone's answers couldn't be loaded right now.";
+      });
+      return window.claude.use("user").then(function (user) {
+        if (!user) { crowd.canWrite = false; return; }
+        return Promise.all([user.id(), user.can("data.write")]).then(function (r) {
+          crowd.uid = r[0];
+          if (!crowd.uid || r[1] === false) crowd.canWrite = false;
+          if (crowd.loaded) renderCrowd();
+          if (crowd.pending) { var p = crowd.pending; crowd.pending = null; saveCrowd(p); }
+        });
+      });
+    }).catch(function () {});
+  }
 
   /* ---------- Boot ---------- */
   renderFilters();
@@ -987,10 +1083,10 @@ footer.colophon p + p { margin-top: 10px; }
   renderChart();
   renderNote();
   renderQuestion(false);
-  renderFindings();
+  initCrowd();
 
   // Exposed for testing only
-  window.__compass = { score: score, quadOf: quadOf, HA: HA, ITEMS: ITEMS, QUESTIONS: QUESTIONS };
+  window.__compass = { score: score, quadOf: quadOf, resultText: resultText, HA: HA, ITEMS: ITEMS, QUESTIONS: QUESTIONS, ANSWERS: ANSWERS, MARGIN: MARGIN, INSTRUMENT_VERSION: INSTRUMENT_VERSION };
 })();
 </script>
 
