@@ -717,12 +717,21 @@ footer.colophon p + p { margin-top: 10px; }
 
   /* Place labels so they don't collide: try right, left, above, below; hide if nothing fits. */
   var LBL_H = 12, CH_W = 6.2;
+  /* Measure the label with the page's own face so boxes match what is drawn. */
+  var measureCtx = null;
+  function textWidth(t) {
+    try {
+      if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+      measureCtx.font = "500 11.5px 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif";
+      return measureCtx.measureText(t).width;
+    } catch (e) { return t.length * CH_W; }
+  }
   function layoutLabels(list, selected) {
     var boxes = [], out = {};
     list.forEach(function (it) { boxes.push({ x: it.x - 6, y: it.y - 6, w: 12, h: 12 }); });
     var order = list.slice().sort(function (a, b) { return (b.id === selected) - (a.id === selected); });
     order.forEach(function (it) {
-      var t = it.short || it.n, w = t.length * CH_W;
+      var t = it.short || it.n, w = textWidth(t) + 3;
       var cands = [
         { a: "start", tx: it.x + 9, ty: it.y + 3.8, b: { x: it.x + 8, y: it.y - 6, w: w, h: LBL_H } },
         { a: "end", tx: it.x - 9, ty: it.y + 3.8, b: { x: it.x - 8 - w, y: it.y - 6, w: w, h: LBL_H } },
@@ -1083,6 +1092,7 @@ footer.colophon p + p { margin-top: 10px; }
   renderFilters();
   renderGaz();
   renderChart();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderChart);
   renderNote();
   renderQuestion(false);
   initCrowd();
