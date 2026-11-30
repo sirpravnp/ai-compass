@@ -21,7 +21,7 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a research note from a safety institute. White page, one accent, thin rules; the map is the exhibit. */
 :root {
@@ -39,7 +39,7 @@
   --c-company: #9a7412;
   --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
   --measure: 64ch;
   color-scheme: light;
 }
@@ -764,7 +764,9 @@ footer.colophon p + p { margin-top: 10px; }
 
     var shown = ITEMS.filter(function (it) { return !(opts.hidden && opts.hidden[it.g]); });
     var pos = opts.noLabels ? {} : layoutLabels(shown, opts.selected);
-    ITEMS.forEach(function (it) {
+    var DRAW_RANK = { company: 0, person: 1, book: 2, movie: 3 };
+    var drawOrder = ITEMS.slice().sort(function (a, b) { return DRAW_RANK[a.g] - DRAW_RANK[b.g]; });
+    drawOrder.forEach(function (it) {
       var on = opts.selected === it.id ? " on" : "";
       var dim = opts.hidden && opts.hidden[it.g] ? " dim" : "";
       var cls = "pt g-" + it.g + on + dim;
