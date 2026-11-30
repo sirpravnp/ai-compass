@@ -85,8 +85,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   border-bottom: 1px solid var(--line);
 }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
-.mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-.mark svg { width: 16px; height: 16px; }
+.mark { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .nav { display: flex; gap: 24px; font-size: 14.5px; overflow-x: auto; scrollbar-width: none; }
 .nav a { text-decoration: none; color: var(--muted); white-space: nowrap; padding: 6px 0; }
 .nav a:hover { color: var(--ink); }
@@ -297,7 +296,7 @@ footer.colophon p + p { margin-top: 10px; }
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" stroke-width="1"/><line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1"/><circle cx="11.5" cy="4.5" r="2" style="fill:var(--accent)"/></svg>The AI Compass</a>
+    <a class="mark" href="#top">The AI Compass</a>
     <nav class="nav" aria-label="Sections">
       <a href="#map">Map</a>
       <a href="#quiz">Quiz</a>
